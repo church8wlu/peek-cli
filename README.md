@@ -24,6 +24,11 @@ require a full-blown TUI stack. `peek` stays close to the shell:
   shell scripts via `--print0`;
 - sensible defaults: skip hidden entries and `.git`, deterministic ordering.
 
+In a Git working tree, `peek` uses Git to skip untracked paths matched by
+`.gitignore`. Tracked files remain searchable. Use `--no-ignore` to include
+ignored files; hidden paths still need `--hidden`. Without Git, or outside a
+Git working tree, `peek` falls back to its normal directory walk.
+
 ## Install
 
 ```sh
@@ -74,6 +79,7 @@ peek --query test --print0 | xargs -0 wc -l
 | `-q, --query <TEXT>`    | filter non-interactively and print ranked paths   |
 | `-p, --preview`         | with `--query`, print a preview of the best match |
 | `--hidden`              | include hidden files and directories              |
+| `--no-ignore`           | include files ignored by `.gitignore`               |
 | `--max-depth <N>`       | limit traversal depth (1 = direct children)       |
 | `-0, --print0`          | separate printed paths with NUL bytes             |
 | `-h, --help`            | print help                                        |

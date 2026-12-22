@@ -17,7 +17,7 @@ _peek() {
     esac
 
     if [[ "$cur" == -* ]]; then
-        COMPREPLY=( $(compgen -W "--query --preview --hidden --max-depth --print0 --help --version -q -p -0 -h -V" -- "$cur") )
+        COMPREPLY=( $(compgen -W "--query --preview --hidden --no-ignore --max-depth --print0 --help --version -q -p -0 -h -V" -- "$cur") )
         return 0
     fi
 

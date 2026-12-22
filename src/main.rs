@@ -27,6 +27,7 @@ OPTIONS:
     -q, --query <TEXT>   Filter non-interactively and print ranked paths
     -p, --preview        With --query, print a preview of the best match
         --hidden         Include hidden files and directories
+        --no-ignore      Include files ignored by .gitignore
         --max-depth <N>  Limit traversal depth (1 = direct children)
     -0, --print0         Separate printed paths with NUL bytes
     -h, --help           Print this help
@@ -49,6 +50,7 @@ struct Options {
     query: Option<String>,
     preview: bool,
     hidden: bool,
+    no_ignore: bool,
     max_depth: Option<usize>,
     print0: bool,
 }
@@ -65,6 +67,7 @@ fn parse_args(args: &[String]) -> Result<ParseOutcome, String> {
         query: None,
         preview: false,
         hidden: false,
+        no_ignore: false,
         max_depth: None,
         print0: false,
     };
@@ -77,6 +80,7 @@ fn parse_args(args: &[String]) -> Result<ParseOutcome, String> {
             "-V" | "--version" => return Ok(ParseOutcome::Version),
             "-p" | "--preview" => opts.preview = true,
             "--hidden" => opts.hidden = true,
+            "--no-ignore" => opts.no_ignore = true,
             "-0" | "--print0" => opts.print0 = true,
             "-q" | "--query" => {
                 i += 1;
@@ -140,6 +144,7 @@ fn main() -> ExitCode {
     let walk_opts = WalkOptions {
         hidden: opts.hidden,
         max_depth: opts.max_depth,
+        no_ignore: opts.no_ignore,
     };
     let files = walk::collect(&opts.root, &walk_opts);
     match opts.query.clone() {
